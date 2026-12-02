@@ -1,7 +1,10 @@
 package ticketmachine;
 
-import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 class TicketMachineTest {
 	private static final int PRICE = 50; // Une constante
@@ -38,5 +41,12 @@ class TicketMachineTest {
 	void nImprimePasSiMontantInsuffisant() {
 		machine.insertMoney(PRICE - 1);
 		assertFalse(machine.printTicket(), "Le ticket ne devrait pas être imprimé");
+	}
+
+		@Test
+	// S4 : on imprime le ticket si le montant inséré est suffisant
+	void imprimerSiMontantSuffisant() {
+		machine.insertMoney(PRICE);
+		assertTrue(machine.printTicket(), "Le ticket devrait être imprimé");
 	}
 }
