@@ -73,4 +73,19 @@ class TicketMachineTest {
 		// THEN le total a augmenté du prix du ticket
 		assertEquals(PRICE, machine.getTotal(), "Le total doit être mis à jour après l'impression");
 	}
+		@Test
+	// S7 : refund() rend correctement la monnaie
+	void refundRendLaMonnaie() {
+		machine.insertMoney(80);
+		machine.printTicket();          // il reste 30
+		assertEquals(80 - PRICE, machine.refund(), "La monnaie rendue est incorrecte");
+	}
+
+	@Test
+	// S8 : refund() remet la balance à zéro
+	void refundRemetBalanceAZero() {
+		machine.insertMoney(30);
+		machine.refund();
+		assertEquals(0, machine.getBalance(), "La balance doit être à zéro après refund");
+	}
 }
