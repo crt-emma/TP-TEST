@@ -60,4 +60,17 @@ class TicketMachineTest {
 		// THEN il doit rester 80 - 50 = 30 centimes dans la balance
 		assertEquals(80 - PRICE, machine.getBalance(), "La balance n'a pas été décrémentée");
 	}
+
+		@Test
+	// S6 : le montant collecté est mis à jour quand on imprime (pas avant)
+	void totalMisAJourSeulementAImpression() {
+		// WHEN on insère de l'argent
+		machine.insertMoney(PRICE);
+		// THEN le total n'a pas encore changé
+		assertEquals(0, machine.getTotal(), "Le total ne doit pas changer avant l'impression");
+		// WHEN on imprime
+		machine.printTicket();
+		// THEN le total a augmenté du prix du ticket
+		assertEquals(PRICE, machine.getTotal(), "Le total doit être mis à jour après l'impression");
+	}
 }

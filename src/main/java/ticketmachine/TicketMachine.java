@@ -97,6 +97,8 @@ public class TicketMachine {
 
 				System.out.println();
 		balance = balance - price;   // S5 : on retire le prix du ticket
+
+				total = total + price;
 		return true;
 	}
 
