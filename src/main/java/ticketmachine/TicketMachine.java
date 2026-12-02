@@ -94,6 +94,12 @@ public class TicketMachine {
 		System.out.println("# " + price + " cents.");
 		System.out.println("##################");
 		System.out.println();
+
+				System.out.println();
+		balance = balance - price;   // S5 : on retire le prix du ticket
 		return true;
 	}
-}
+
+		
+	}
+
