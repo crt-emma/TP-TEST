@@ -2,6 +2,7 @@ package ticketmachine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -87,5 +88,19 @@ class TicketMachineTest {
 		machine.insertMoney(30);
 		machine.refund();
 		assertEquals(0, machine.getBalance(), "La balance doit être à zéro après refund");
+	}
+
+		@Test
+	// S9 : on ne peut pas insérer un montant négatif
+	void montantNegatifInterdit() {
+		assertThrows(IllegalArgumentException.class, () -> machine.insertMoney(-10),
+				"Un montant négatif doit lever une exception");
+	}
+
+	@Test
+	// S10 : on ne peut pas créer de machine avec un prix négatif
+	void prixNegatifInterdit() {
+		assertThrows(IllegalArgumentException.class, () -> new TicketMachine(-1),
+				"Un prix négatif doit lever une exception");
 	}
 }
